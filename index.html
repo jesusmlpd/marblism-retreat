@@ -114,25 +114,48 @@
   .ic h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;margin:22px 0 10px}
   .ic p{color:#4a463e}
 
-  /* ---------- crew (brand moment) ---------- */
-  .crew{position:relative;background:var(--deep);color:var(--ivory);margin-top:140px;padding:110px 0 0;overflow:hidden;overflow:clip}
-  .crew::before{content:"";position:absolute;left:50%;top:-30%;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,212,0,.13),transparent 62%);pointer-events:none}
-  .crew-head{position:relative;text-align:center;max-width:760px;margin:0 auto}
-  .crew-head img{height:48px;width:auto;margin:0 auto 30px}
-  .crew-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(46px,6vw,84px);line-height:.95}
-  .crew-head h2 em{color:var(--brand)}
-  .crew-head p{color:rgba(246,241,231,.72);font-size:17px;margin-top:18px}
-  .lineup{position:relative;display:flex;justify-content:center;align-items:flex-end;margin-top:50px;height:300px}
-  .lineup figure{position:relative;width:210px;margin:0 -26px;transition:transform .7s var(--ease);transform-origin:50% 100%}
-  .lineup figure:nth-child(odd){z-index:2}
-  .lineup figure:nth-child(4){z-index:3;width:240px}
-  .lineup img{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
-  .lineup figure:hover{transform:translateY(-14px) scale(1.04);z-index:5}
-  .lineup figcaption{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);color:var(--brand);opacity:0;transition:opacity .4s;white-space:nowrap}
-  .lineup figure:hover figcaption{opacity:1}
-  .lineup.rv figure{opacity:0;transform:translateY(60px)}
-  .lineup.rv.in figure{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
-  .lineup.rv.in figure:nth-child(2){transition-delay:.08s}.lineup.rv.in figure:nth-child(3){transition-delay:.16s}.lineup.rv.in figure:nth-child(4){transition-delay:.24s}.lineup.rv.in figure:nth-child(5){transition-delay:.32s}.lineup.rv.in figure:nth-child(6){transition-delay:.4s}.lineup.rv.in figure:nth-child(7){transition-delay:.48s}
+  /* ---------- out of office (brand moment) ---------- */
+  @font-face{font-family:"Slussen";src:url("fonts/Slussen-Compressed-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+  .ooo{position:relative;background:var(--brand);color:var(--deep);margin-top:140px;padding:90px 0 0;overflow:hidden;overflow:clip}
+  .ooo-head{position:relative;z-index:4;display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:end}
+  .ooo-head .logo{height:44px;width:auto;margin-bottom:26px}
+  .status{display:inline-flex;align-items:center;gap:10px;background:var(--deep);color:var(--brand);padding:8px 14px;border-radius:999px;margin-bottom:22px}
+  .status i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:ping 1.8s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+  .ooo h2{font-family:"Slussen","Inter",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(60px,8.6vw,138px);line-height:.86;letter-spacing:-.005em}
+  .ooo h2 span{display:block;color:#fff;-webkit-text-stroke:3px var(--deep);paint-order:stroke fill;text-shadow:6px 6px 0 var(--deep)}
+  .ooo-head p{font-size:18px;font-weight:500;line-height:1.5;max-width:420px;justify-self:end}
+  .stage{position:relative;height:560px;margin-top:10px}
+  .marquee{position:absolute;left:0;top:120px;z-index:0;display:flex;white-space:nowrap;font-family:"Slussen","Inter",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(140px,20vw,300px);line-height:1;color:rgba(15,26,22,.085);pointer-events:none;user-select:none}
+  .marquee span{display:block;padding-right:.3em;animation:slide 38s linear infinite}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+  .cast{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;align-items:flex-end}
+  .cast button{position:relative;border:0;background:none;padding:0;cursor:pointer;width:250px;margin:0 -44px;transform-origin:50% 100%;transition:transform .7s var(--ease),filter .6s var(--ease)}
+  .cast button:nth-child(1),.cast button:nth-child(7){z-index:1}.cast button:nth-child(2),.cast button:nth-child(6){z-index:2}.cast button:nth-child(3),.cast button:nth-child(5){z-index:3}.cast button:nth-child(4){z-index:4}
+  .cast img{width:100%;height:auto;filter:drop-shadow(0 20px 26px rgba(15,26,22,.35))}
+  .cast button.on{transform:translateY(-22px) scale(1.12);z-index:8}
+  .cast.live button:not(.on){filter:saturate(.55) brightness(.88)}
+  .cast button:focus-visible{outline:2px solid var(--deep);outline-offset:4px}
+  .ooo .rv-cast button{opacity:0;transform:translateY(80px)}
+  .ooo .rv-cast.in button{opacity:1;transform:none;transition:opacity .9s var(--ease),transform 1s var(--ease),filter .6s}
+  .ooo .rv-cast.in button.on{transform:translateY(-22px) scale(1.12)}
+  .bubble{position:absolute;z-index:9;max-width:330px;background:var(--deep);color:#fff;padding:16px 20px 18px;border-radius:4px;box-shadow:6px 6px 0 rgba(15,26,22,.25);transition:left .55s var(--ease),bottom .55s var(--ease),opacity .3s;opacity:0}
+  .bubble.show{opacity:1}
+  .bubble::after{content:"";position:absolute;left:var(--tail,40px);bottom:-14px;border:14px solid transparent;border-bottom:0;border-top-color:var(--deep);transform:skewX(-18deg)}
+  .bubble small{display:block;color:var(--brand);margin-bottom:6px}
+  .bubble b{display:block;font-weight:800;font-style:italic;font-size:21px;line-height:1.2}
+  .bubble b.pop{animation:popin .45s var(--ease)}
+  @keyframes popin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .roster{position:relative;z-index:5;background:var(--deep);color:var(--ivory)}
+  .roster ul{list-style:none;display:grid;grid-template-columns:repeat(7,1fr)}
+  .roster li{border-left:1px solid rgba(246,241,231,.14)}
+  .roster li:first-child{border-left:0}
+  .roster button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;cursor:pointer;padding:20px 16px 22px;transition:background .3s}
+  .roster button b{display:block;font-family:"Slussen","Inter",sans-serif;font-weight:900;text-transform:uppercase;font-size:30px;line-height:1}
+  .roster button span{display:block;font-size:12px;color:rgba(246,241,231,.6);margin-top:6px;line-height:1.3}
+  .roster button:hover{background:rgba(255,212,0,.08)}
+  .roster button.on{background:var(--brand);color:var(--deep)}
+  .roster button.on span{color:var(--deep)}
 
   /* ---------- vote intro ---------- */
   .vote-band{background:var(--deep);color:var(--ivory);padding:110px 0 130px;border-top:1px solid rgba(246,241,231,.12)}
@@ -305,11 +328,18 @@
     .opts{grid-template-columns:1fr;gap:44px}
     .opts .opt .ph{aspect-ratio:5/4}
     .opt .desc{min-height:0}
-    .crew{margin-top:100px;padding-top:80px}
-    .lineup{height:170px;margin-top:36px}
-    .lineup figure{width:120px;margin:0 -30px}
-    .lineup figure:nth-child(4){width:140px}
-    .lineup figure:nth-child(1),.lineup figure:nth-child(7){display:none}
+    .ooo{margin-top:100px;padding-top:70px}
+    .ooo-head{grid-template-columns:1fr;gap:18px}
+    .ooo-head p{justify-self:start}
+    .ooo h2 span{-webkit-text-stroke:2px var(--deep);text-shadow:4px 4px 0 var(--deep)}
+    .stage{height:300px}
+    .marquee{top:70px}
+    .cast button{width:122px;margin:0 -34px}
+    .cast button.on,.ooo .rv-cast.in button.on{transform:translateY(-10px) scale(1.18)}
+    .bubble{left:0!important;right:0;margin:0 auto;max-width:none;width:calc(100% - 8px)}
+    .bubble b{font-size:18px}
+    .roster ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .roster li{scroll-snap-align:start}
     .vote-band{padding:80px 0 100px}
     .how{grid-template-columns:1fr}
     .how div,.how div+div{padding:20px 0;border-left:0}
@@ -336,7 +366,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
-    .rv,.lineup.rv figure{opacity:1;transform:none}
+    .rv,.ooo .rv-cast button{opacity:1;transform:none}
   }
 </style>
 </head>
@@ -433,24 +463,24 @@
     </div>
   </section>
 
-  <!-- ======================= CREW (brand) ======================= -->
-  <div class="crew">
+  <!-- ======================= OUT OF OFFICE (brand) ======================= -->
+  <div class="ooo" id="ooo">
     <div class="wrap">
-      <div class="crew-head">
-        <img class="rv" src="images/logo-dark-bg.png" alt="Marblism">
-        <h2 class="rv d1" data-i18n-html="crewH">The whole crew<br><em>is coming.</em></h2>
-        <p class="rv d2" data-i18n="crewP">Humans and AI employees alike. Stan, Sonny, Eva and the rest already packed. Now the team decides how we spend the free days.</p>
+      <div class="ooo-head">
+        <div>
+          <img class="logo rv" src="images/logo-dark-bg.png" alt="Marblism">
+          <div><span class="status caps rv"><i></i><span data-i18n="oooStatus">Auto-reply on · April 9 to 16</span></span></div>
+          <h2 class="rv d1" data-i18n-html="oooH">While we're in Tulum,<span>they run Marblism.</span></h2>
+        </div>
+        <p class="rv d2" data-i18n="oooP">Seven days off, zero inbox. Our AI employees cover every call, email, post and deal so the whole team can actually disconnect.</p>
       </div>
-      <div class="lineup rv" aria-hidden="true">
-        <figure><img src="images/crew/walter.webp" alt=""><figcaption class="caps">Walter</figcaption></figure>
-        <figure><img src="images/crew/linda.webp" alt=""><figcaption class="caps">Linda</figcaption></figure>
-        <figure><img src="images/crew/sonny.webp" alt=""><figcaption class="caps">Sonny</figcaption></figure>
-        <figure><img src="images/crew/eva.webp" alt=""><figcaption class="caps">Eva</figcaption></figure>
-        <figure><img src="images/crew/stan.webp" alt=""><figcaption class="caps">Stan</figcaption></figure>
-        <figure><img src="images/crew/penny.webp" alt=""><figcaption class="caps">Penny</figcaption></figure>
-        <figure><img src="images/crew/rachel.webp" alt=""><figcaption class="caps">Rachel</figcaption></figure>
+      <div class="stage" id="stage">
+        <div class="marquee" aria-hidden="true"><span id="mq1">Out of office ✦ Out of office ✦ </span><span id="mq2">Out of office ✦ Out of office ✦ </span></div>
+        <div class="bubble" id="bubble" aria-live="polite"><small class="caps" id="bwho"></small><b id="bline"></b></div>
+        <div class="cast rv-cast" id="cast"></div>
       </div>
     </div>
+    <nav class="roster" aria-label="AI employees"><ul id="roster"></ul></nav>
   </div>
 
   <!-- ======================= VOTE ======================= -->
@@ -618,8 +648,9 @@
       chichen:"One of the New Seven Wonders of the World. We stand before El Castillo together.",
       merida:"The white city: colonial avenues, quiet plazas, cochinita pibil at lunch and marquesitas by night.",
       rzrT:"Razers at sunset", razers:"RZR off-roaders down jungle trails to a hidden stretch of beach, timed for golden hour.",
-      crewH:"The whole crew<br><em>is coming.</em>",
-      crewP:"Humans and AI employees alike. Stan, Sonny, Eva and the rest already packed. Now the team decides how we spend the free days.",
+      oooStatus:"Auto-reply on · April 9 to 16", oooH:"While we're in Tulum,<span>they run Marblism.</span>",
+      oooP:"Seven days off, zero inbox. Our AI employees cover every call, email, post and deal so the whole team can actually disconnect.",
+      oooMq:"Out of office ✦ Out of office ✦ ",
       voteEye:"The rest is yours", voteH:"Three choices.<br><em>Your call.</em>",
       voteLede:"Each chapter has three options. Choose one in each. The most voted option in every chapter joins the itinerary.",
       rule1:"Chapters to decide", rule2:"One choice per chapter", rule3:"The most votes wins",
@@ -659,8 +690,9 @@
       chichen:"Una de las Nuevas Siete Maravillas del Mundo. Todos juntos frente a El Castillo.",
       merida:"La ciudad blanca: avenidas coloniales, plazas tranquilas, cochinita pibil al mediodía y marquesitas de noche.",
       rzrT:"Razers al atardecer", razers:"Razers por brechas en la selva hasta una playa escondida, justo a la hora dorada.",
-      crewH:"Viene todo<br><em>el equipo.</em>",
-      crewP:"Humanos y empleados de IA por igual. Stan, Sonny, Eva y los demás ya hicieron maleta. Ahora el equipo decide cómo pasamos los días libres.",
+      oooStatus:"Respuesta automática · 9 al 16 de abril", oooH:"Mientras estamos en Tulum,<span>ellos llevan Marblism.</span>",
+      oooP:"Siete días libres, cero inbox. Nuestros empleados de IA cubren cada llamada, correo, post y venta para que todo el equipo de verdad se desconecte.",
+      oooMq:"Fuera de la oficina ✦ Fuera de la oficina ✦ ",
       voteEye:"El resto es tuyo", voteH:"Tres decisiones.<br><em>Tú eliges.</em>",
       voteLede:"Cada capítulo tiene tres opciones. Elige una en cada uno. La más votada de cada capítulo entra al itinerario.",
       rule1:"Capítulos por decidir", rule2:"Una elección por capítulo", rule3:"Gana la más votada",
@@ -923,6 +955,7 @@
     try { localStorage.setItem("retreat-lang", l); } catch(e){}
     renderRounds();
     renderIdeas();
+    renderCrew();
     if (!$("done").hidden) showDone(false);
   }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
@@ -990,6 +1023,59 @@
   // ---------- helpers ----------
   function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
   function initials(n) { return String(n).trim().slice(0, 2).toUpperCase(); }
+
+  // ---------- out of office ----------
+  const CREW = [
+    { id:"walter", name:"Walter", role:{en:"AI website builder", es:"Constructor web con IA"}, line:{en:"Shipping new pages. You ship yourself to the beach.", es:"Lanzando páginas nuevas. Tú lánzate a la playa."} },
+    { id:"linda", name:"Linda", role:{en:"AI legal assistant", es:"Asistente legal con IA"}, line:{en:"Reviewing every contract. You review the cocktail menu.", es:"Revisando cada contrato. Tú revisa la carta de cocteles."} },
+    { id:"sonny", name:"Sonny", role:{en:"AI social media manager", es:"Social media con IA"}, line:{en:"Posting every single day. You just catch the sunset.", es:"Publicando todos los días. Tú solo agarra el atardecer."} },
+    { id:"eva", name:"Eva", role:{en:"AI executive assistant", es:"Asistente ejecutiva con IA"}, line:{en:"Your inbox is handled. Go jump in the pool.", es:"Tu inbox está resuelto. Échate a la alberca."} },
+    { id:"stan", name:"Stan", role:{en:"AI sales agent", es:"Agente de ventas con IA"}, line:{en:"Booking meetings while you're on the yacht.", es:"Agendando reuniones mientras tú estás en el yate."} },
+    { id:"penny", name:"Penny", role:{en:"AI SEO blog writer", es:"Redactora SEO con IA"}, line:{en:"The blog keeps publishing. Your laptop stays closed.", es:"El blog sigue publicando. Tu laptop se queda cerrada."} },
+    { id:"rachel", name:"Rachel", role:{en:"AI receptionist", es:"Recepcionista con IA"}, line:{en:"Picking up every call. Nobody is calling you.", es:"Contestando cada llamada. A ti nadie te llama."} }
+  ];
+  let crewOn = 3, crewTimer = null, crewPause = 0, crewSeen = false;
+  function renderCrew() {
+    $("cast").innerHTML = CREW.map((c, i) => `<button type="button" data-i="${i}" aria-label="${c.name}, ${c.role[lang]}" style="transition-delay:${i * 70}ms"><img src="images/crew/${c.id}.webp" alt=""></button>`).join("");
+    $("roster").innerHTML = CREW.map((c, i) => `<li><button type="button" data-i="${i}"><b>${c.name}</b><span>${c.role[lang]}</span></button></li>`).join("");
+    document.querySelectorAll("#cast button, #roster button").forEach(b => {
+      b.addEventListener("click", () => { crewPause = Date.now() + 9000; showCrew(+b.dataset.i); });
+      b.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) { crewPause = Date.now() + 9000; showCrew(+b.dataset.i); } });
+    });
+    $("mq1").textContent = $("mq2").textContent = T[lang].oooMq.repeat(2);
+    if (crewSeen) showCrew(crewOn, true);
+  }
+  function showCrew(i, quiet) {
+    crewOn = i;
+    const c = CREW[i];
+    $("cast").classList.add("live");
+    document.querySelectorAll("#cast button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+    document.querySelectorAll("#roster button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+    $("bwho").textContent = c.name + " · " + c.role[lang];
+    const line = $("bline");
+    line.textContent = c.line[lang];
+    line.classList.remove("pop"); void line.offsetWidth; line.classList.add("pop");
+    const bub = $("bubble"), stage = $("stage").getBoundingClientRect();
+    const btn = document.querySelector(`#cast button[data-i="${i}"]`).getBoundingClientRect();
+    const w = bub.offsetWidth;
+    const center = btn.left + btn.width / 2 - stage.left;
+    let left = Math.max(0, Math.min(stage.width - w, center - 50));
+    bub.style.left = left + "px";
+    bub.style.bottom = (btn.height * 1.12 + 34) + "px";
+    bub.style.setProperty("--tail", Math.max(16, Math.min(w - 40, center - left - 14)) + "px");
+    bub.classList.add("show");
+    const rb = document.querySelector(`#roster button[data-i="${i}"]`);
+    if (!quiet && rb && innerWidth < 900) rb.parentElement.parentElement.scrollTo({ left: rb.parentElement.offsetLeft - 20, behavior: "smooth" });
+  }
+  function crewTick() { if (document.hidden || Date.now() < crewPause) return; showCrew((crewOn + 1) % CREW.length); }
+  new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting && !crewSeen) {
+      crewSeen = true; $("cast").classList.add("in");
+      setTimeout(() => showCrew(crewOn), 900);
+      crewTimer = setInterval(crewTick, 3200);
+    }
+  }), { threshold: 0.25 }).observe(document.getElementById("stage"));
+  addEventListener("resize", () => { if (crewSeen) showCrew(crewOn, true); });
 
   // ---------- boot ----------
   setLang(lang);
