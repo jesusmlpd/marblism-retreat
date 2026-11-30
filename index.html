@@ -150,6 +150,8 @@
   .rhead .state{color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:8px}
   .rhead .state.ok{color:var(--gold)}
   .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .opts.n4{grid-template-columns:repeat(4,1fr);gap:20px}
+  .opts.n4 .opt .title{font-size:28px}
   .opt{position:relative;display:flex;flex-direction:column;text-align:left;border:0;background:transparent;padding:0;cursor:pointer;color:var(--ink)}
   .opt .ph{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
   .opt .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s}
@@ -282,7 +284,7 @@
     .incl{grid-template-columns:1fr;gap:44px}
     .ic,.ic.wide{grid-column:auto}
     .ic .ph,.ic.wide .ph{aspect-ratio:5/4}
-    .opts{grid-template-columns:1fr;gap:44px}
+    .opts,.opts.n4{grid-template-columns:1fr;gap:44px}
     .opts .opt .ph{aspect-ratio:5/4}
     .opt .desc{min-height:0}
     .vote-band{margin-top:100px;padding:80px 0 100px}
@@ -413,7 +415,7 @@
     <div class="wrap">
       <div class="sh">
         <div><span class="caps rv" data-i18n="voteEye">The rest is yours</span><h2 class="rv d1" data-i18n-html="voteH">Three choices.<br><em>Your call.</em></h2></div>
-        <p class="rv d2" data-i18n="voteLede">Each chapter has three options. Choose one in each. The most voted option in every chapter joins the itinerary.</p>
+        <p class="rv d2" data-i18n="voteLede">Each chapter has a few options. Choose one in each. The most voted option in every chapter joins the itinerary.</p>
       </div>
       <div class="how rv">
         <div><b>III</b><span data-i18n="rule1">Chapters to decide</span></div>
@@ -538,7 +540,8 @@
       opts:{
         A:{img:"1712432321375-226f466fff85", en:["Fine-line tattoos","A tattoo artist comes to us. Everyone leaves with a small, random piece. Not Marblism logos, we promise."], es:["Tatuajes fine-line","Un tatuador viene a nosotros. Cada quien se lleva una pieza pequeña y al azar. Nada de logos de Marblism, lo prometemos."]},
         B:{img:"1766264183468-c163676c5154", en:["MMA retreat","A private MMA training at a top fitness resort with real coaches. Gloves, pads and well earned bragging rights."], es:["MMA retreat","Entrenamiento privado de MMA en un resort fitness de primer nivel con coaches de verdad. Guantes, costales y algo que presumir."]},
-        C:{img:"1633767979501-6225d151ba70", en:["Horses on the beach","Ride along the Caribbean shore as the sun goes down. Calm horses, every level welcome."], es:["Caballos en la playa","Cabalgata por la orilla del Caribe al atardecer. Caballos tranquilos, para todos los niveles."]}
+        C:{img:"1633767979501-6225d151ba70", en:["Horses on the beach","Ride along the Caribbean shore as the sun goes down. Calm horses, every level welcome."], es:["Caballos en la playa","Cabalgata por la orilla del Caribe al atardecer. Caballos tranquilos, para todos los niveles."]},
+        D:{img:"1623025807953-63a3f0a7ddc9", en:["Paintball","Two teams, a jungle field and zero mercy. Masks, markers and a lot of paint. Bruises count as souvenirs."], es:["Paintball","Dos equipos, un campo en la selva y cero piedad. Máscaras, marcadoras y mucha pintura. Los moretones cuentan como souvenir."]}
       }},
     { key:"r3", crew:"eva", crewName:"Eva", optional:true,
       say:{en:"Pick one. I will handle the logistics.", es:"Elige una. Yo me encargo de la logística."},
@@ -574,7 +577,7 @@
       merida:"The white city: colonial avenues, quiet plazas, cochinita pibil at lunch and marquesitas by night.",
       rzrT:"Razers at sunset", razers:"RZR off-roaders down jungle trails to a hidden stretch of beach, timed for golden hour.",
       voteEye:"The rest is yours", voteH:"Three choices.<br><em>Your call.</em>",
-      voteLede:"Each chapter has three options. Choose one in each. The most voted option in every chapter joins the itinerary.",
+      voteLede:"Each chapter has a few options. Choose one in each. The most voted option in every chapter joins the itinerary.",
       rule1:"Chapters to decide", rule2:"One choice per chapter", rule3:"The most votes wins",
       live:"Live", loading:"Gathering votes...",
       votes0:"No votes yet. Be the first.", votes1:"One vote cast so far", votesN:"{n} votes cast so far", offline:"Live results appear here",
@@ -613,7 +616,7 @@
       merida:"La ciudad blanca: avenidas coloniales, plazas tranquilas, cochinita pibil al mediodía y marquesitas de noche.",
       rzrT:"Razers al atardecer", razers:"Razers por brechas en la selva hasta una playa escondida, justo a la hora dorada.",
       voteEye:"El resto es tuyo", voteH:"Tres decisiones.<br><em>Tú eliges.</em>",
-      voteLede:"Cada capítulo tiene tres opciones. Elige una en cada uno. La más votada de cada capítulo entra al itinerario.",
+      voteLede:"Cada capítulo tiene varias opciones. Elige una en cada uno. La más votada de cada capítulo entra al itinerario.",
       rule1:"Capítulos por decidir", rule2:"Una elección por capítulo", rule3:"Gana la más votada",
       live:"En vivo", loading:"Reuniendo votos...",
       votes0:"Aún no hay votos. Sé el primero.", votes1:"Un voto hasta ahora", votesN:"{n} votos hasta ahora", offline:"Aquí aparecen los resultados en vivo",
@@ -670,7 +673,7 @@
             <span class="state caps" data-state="${r.key}"></span>
           </div>
         </div>
-        <div class="opts" role="radiogroup" aria-label="${r.title[lang].join(" ")}">
+        <div class="opts${Object.keys(r.opts).length > 3 ? " n4" : ""}" role="radiogroup" aria-label="${r.title[lang].join(" ")}">
           ${Object.entries(r.opts).map(([L, o], i) => `
             <button type="button" class="opt rv${i ? " d" + i : ""}" role="radio" aria-checked="false" data-r="${r.key}" data-o="${L}">
               <span class="ph">
@@ -738,10 +741,11 @@
     $("chips").innerHTML = shown.map((n, i) => `<span class="chip" title="${esc(n)}" style="animation-delay:${i * 40}ms">${esc(initials(n))}</span>`).join("")
       + (names.length > shown.length ? `<span class="chip more">+${names.length - shown.length}</span>` : "");
     ROUNDS.forEach(r => {
-      const c = tally.counts[r.key] || { A:0, B:0, C:0 };
-      const sum = c.A + c.B + c.C;
-      const max = Math.max(c.A, c.B, c.C);
-      const leaders = Object.keys(c).filter(k => c[k] === max && max > 0);
+      const ks = Object.keys(r.opts);
+      const c = tally.counts[r.key] || {};
+      const sum = ks.reduce((a, k) => a + (c[k] || 0), 0);
+      const max = Math.max(...ks.map(k => c[k] || 0));
+      const leaders = ks.filter(k => (c[k] || 0) === max && max > 0);
       document.querySelectorAll(`.opt[data-r="${r.key}"]`).forEach(b => {
         const v = c[b.dataset.o] || 0;
         const pct = sum ? Math.round(v / sum * 100) : 0;
@@ -757,9 +761,10 @@
   function leaderOf(r) {
     if (!tally) return null;
     const c = tally.counts[r.key] || {};
-    const max = Math.max(c.A || 0, c.B || 0, c.C || 0);
+    const ks = Object.keys(r.opts);
+    const max = Math.max(...ks.map(k => c[k] || 0));
     if (!max) return null;
-    return ["A","B","C"].filter(k => c[k] === max);
+    return ks.filter(k => (c[k] || 0) === max);
   }
 
   function renderPlan() {

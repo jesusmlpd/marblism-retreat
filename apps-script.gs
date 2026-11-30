@@ -16,7 +16,7 @@ const VOTES = 'Votos actividades';
 const VOTES_SUMMARY = 'Resumen actividades';
 const ROUNDS = {
   r1: { label: 'Capítulo 1 · Agua', opts: { A: 'Yate + snorkel', B: 'Cenotes', C: 'Wakeboard' } },
-  r2: { label: 'Capítulo 2 · Audaz', opts: { A: 'Tatuajes mini', B: 'MMA retreat', C: 'Caballos en la playa' } },
+  r2: { label: 'Capítulo 2 · Audaz', opts: { A: 'Tatuajes mini', B: 'MMA retreat', C: 'Caballos en la playa', D: 'Paintball' } },
   r3: { label: 'Capítulo 3 · Escapada opcional', opts: { A: 'Alrededores de Tulum', B: 'Playa del Carmen', C: 'Holbox' } }
 };
 // Sugerencias del equipo (con +1). Hoja: Fecha, Nombre, Idea, Likes, Id
@@ -117,7 +117,7 @@ function saveVote_(d) {
 
 function tally_() {
   const counts = {};
-  RKEYS.forEach(k => counts[k] = { A: 0, B: 0, C: 0 });
+  RKEYS.forEach(k => { counts[k] = {}; Object.keys(ROUNDS[k].opts).forEach(l => counts[k][l] = 0); });
   const voters = [];
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(VOTES);
   if (sh && sh.getLastRow() > 1) {
