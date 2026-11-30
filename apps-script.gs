@@ -15,10 +15,12 @@ const SUMMARY = 'Resumen abril';
 const VOTES = 'Votos actividades';
 const VOTES_SUMMARY = 'Resumen actividades';
 const ROUNDS = {
-  r1: { label: 'Ronda 1 · Agua', opts: { A: 'Yate + snorkel', B: 'Snorkel en Cozumel', C: 'Cenotes' } },
-  r2: { label: 'Ronda 2 · Valor', opts: { A: 'Tatuajes mini', B: 'MMA en resort fitness', C: 'Razers en la playa' } },
-  r3: { label: 'Ronda 3 · Ciudad', opts: { A: 'Tour por Mérida', B: 'Tour por Playa del Carmen', C: 'Tulum pueblo + ruinas' } }
+  r1: { label: 'Capítulo 1 · Agua', opts: { A: 'Yate + snorkel', B: 'Cenotes', C: 'Wakeboard' } },
+  r2: { label: 'Capítulo 2 · Audaz', opts: { A: 'Tatuajes mini', B: 'MMA retreat', C: 'Caballos en la playa' } },
+  r3: { label: 'Capítulo 3 · Escapada opcional', opts: { A: 'Alrededores de Tulum', B: 'Playa del Carmen', C: 'Holbox' } }
 };
+// Sugerencias del equipo (con +1). Hoja: Fecha, Nombre, Idea, Likes, Id
+const SUGGEST = 'Sugerencias';
 const RKEYS = Object.keys(ROUNDS);
 
 function doPost(e) {
@@ -27,6 +29,8 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     if (d.type === 'vote') return json_(saveVote_(d));
+    if (d.type === 'suggest') return json_(saveSuggestion_(d));
+    if (d.type === 'like') return json_(likeSuggestion_(d));
 
     const name = clean_(d.name);
     const picked = (Array.isArray(d.dates) ? d.dates : []).filter(x => DATES.includes(x));
@@ -45,7 +49,51 @@ function doPost(e) {
 
 // GET ?action=tally → conteo en vivo para la página.
 function doGet(e) {
-  return json_(Object.assign({ ok: true }, tally_()));
+  return json_(Object.assign({ ok: true, suggestions: suggestions_() }, tally_()));
+}
+
+function suggestSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SUGGEST);
+  if (sh) return sh;
+  sh = ss.insertSheet(SUGGEST, 2);
+  sh.appendRow(['Fecha', 'Nombre', 'Idea', 'Likes', 'Id']);
+  sh.getRange(1, 1, 1, 5).setFontWeight('bold').setBackground('#ffd400');
+  sh.setFrozenRows(1);
+  return sh;
+}
+
+function suggestions_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SUGGEST);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues()
+    .filter(r => r[2] && r[4])
+    .map(r => ({ name: String(r[1]).replace(/^'/, ''), idea: String(r[2]).replace(/^'/, ''), likes: Number(r[3]) || 0, id: String(r[4]), at: new Date(r[0]).getTime() }))
+    .sort((a, b) => b.likes - a.likes || b.at - a.at)
+    .slice(0, 60);
+}
+
+function saveSuggestion_(d) {
+  const idea = clean_(d.idea).slice(0, 160);
+  if (!idea) return { ok: false, error: 'missing' };
+  const name = clean_(d.name).slice(0, 60) || 'Anónimo';
+  const id = Utilities.getUuid().slice(0, 8);
+  suggestSheet_().appendRow([new Date(), name, idea, 1, id]);
+  return { ok: true, id: id, suggestions: suggestions_() };
+}
+
+function likeSuggestion_(d) {
+  const sh = suggestSheet_();
+  const delta = Number(d.delta) < 0 ? -1 : 1;
+  if (sh.getLastRow() > 1) {
+    const ids = sh.getRange(2, 5, sh.getLastRow() - 1, 1).getValues();
+    const at = ids.findIndex(r => String(r[0]) === String(d.id));
+    if (at >= 0) {
+      const cell = sh.getRange(at + 2, 4);
+      cell.setValue(Math.max(0, (Number(cell.getValue()) || 0) + delta));
+    }
+  }
+  return { ok: true, suggestions: suggestions_() };
 }
 
 function saveVote_(d) {
@@ -87,27 +135,38 @@ function tally_() {
 
 function votesSetup_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const header = ['Fecha', 'Nombre'].concat(RKEYS.map(k => ROUNDS[k].label));
   let sh = ss.getSheetByName(VOTES);
-  if (sh) return sh;
-
-  sh = ss.insertSheet(VOTES, 0);
-  sh.appendRow(['Fecha', 'Nombre'].concat(RKEYS.map(k => ROUNDS[k].label)));
-  sh.getRange(1, 1, 1, 2 + RKEYS.length).setFontWeight('bold').setBackground('#ffd400');
-  sh.setFrozenRows(1);
-
-  const sum = ss.insertSheet(VOTES_SUMMARY, 1);
-  sum.appendRow(['Ronda', 'Opción', 'Votos']);
-  RKEYS.forEach((k, i) => {
-    const col = String.fromCharCode(67 + i); // C, D, E
-    Object.keys(ROUNDS[k].opts).forEach(letter => {
-      const label = letter + ' · ' + ROUNDS[k].opts[letter];
-      sum.appendRow([ROUNDS[k].label, label, "=COUNTIF('" + VOTES + "'!" + col + ':' + col + ',"' + label + '")']);
+  if (!sh) {
+    sh = ss.insertSheet(VOTES, 0);
+    sh.appendRow(header);
+    sh.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#ffd400');
+    sh.setFrozenRows(1);
+  }
+  // Si cambiaron las opciones, actualiza encabezados y el resumen.
+  const current = sh.getRange(1, 1, 1, header.length).getValues()[0].join('|');
+  let sum = ss.getSheetByName(VOTES_SUMMARY);
+  if (current !== header.join('|') || !sum) {
+    sh.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight('bold').setBackground('#ffd400');
+    if (!sum) sum = ss.insertSheet(VOTES_SUMMARY, 1);
+    sum.clear();
+    const rows = [['Capítulo', 'Opción', 'Votos']];
+    RKEYS.forEach((k, i) => {
+      const col = String.fromCharCode(67 + i); // C, D, E
+      Object.keys(ROUNDS[k].opts).forEach(letter => {
+        const label = letter + ' · ' + ROUNDS[k].opts[letter];
+        rows.push([ROUNDS[k].label, label, "=COUNTIF('" + VOTES + "'!" + col + ':' + col + ',"' + label + '")']);
+      });
     });
-  });
-  sum.appendRow(['', 'Total votantes', "=COUNTA('" + VOTES + "'!B:B)-1"]);
-  sum.getRange(1, 1, 1, 3).setFontWeight('bold').setBackground('#ffd400');
+    rows.push(['', 'Total votantes', "=COUNTA('" + VOTES + "'!B:B)-1"]);
+    sum.getRange(1, 1, rows.length, 3).setValues(rows);
+    sum.getRange(1, 1, 1, 3).setFontWeight('bold').setBackground('#ffd400');
+  }
   return sh;
 }
+
+// Ejecutar una vez a mano tras cambiar opciones (o se hace solo con el primer voto).
+function refresh() { votesSetup_(); suggestSheet_(); }
 
 // Crea las hojas de fechas la primera vez.
 function setup_() {

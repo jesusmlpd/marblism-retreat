@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Inter:wght@600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;color:#fff;font-family:"Inter",sans-serif;background:#0f1a16 url("https://images.unsplash.com/photo-1501855901885-8b29fa615daf?w=1600&q=85&auto=format&fit=crop") center/cover}
+body::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,15,.85) 0%,rgba(10,18,15,.55) 55%,rgba(10,18,15,.2) 100%)}
+.in{position:absolute;inset:0;z-index:2;padding:52px 64px;display:flex;flex-direction:column}
+.logo{height:52px;width:auto;align-self:flex-start}
+.caps{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:180px;line-height:.85;margin-top:auto}
+.d{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:46px;margin-top:10px}
+.foot{display:flex;gap:18px;align-items:center;margin-top:28px}
+.pill{border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:11px 22px;font-size:14px;letter-spacing:.22em;text-transform:uppercase}
+.pill.y{background:#ffd400;color:#0f1a16;border-color:#ffd400}
+.crew{position:absolute;right:-10px;bottom:0;z-index:3;display:flex;align-items:flex-end}
+.crew img{width:190px;margin-left:-62px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+.crew img.c{width:225px;z-index:2;position:relative}
+</style></head>
+<body><div class="in">
+<img class="logo" src="../images/logo-dark-bg.png" alt="">
+<p class="caps" style="margin-top:22px">Team Retreat 2027</p>
+<h1>Tulum</h1>
+<p class="d">April 9 to 16 · Barneys NY</p>
+<div class="foot"><span class="pill y">Vote now</span><span class="pill">+ suggest ideas</span></div>
+</div>
+<div class="crew"><img src="../images/crew/sonny.webp"><img class="c" src="../images/crew/eva.webp"><img src="../images/crew/stan.webp"></div>
+</body></html>
