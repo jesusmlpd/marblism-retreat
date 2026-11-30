@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marblism Retreat 2027</title>
-<meta name="description" content="Pick the week that works for you for the Marblism team retreat in Mexico, Friday to Friday, spring 2027.">
-<meta name="theme-color" content="#fbf9f3">
+<title>Marblism Retreat · Tulum</title>
+<meta name="description" content="Marblism team retreat in Tulum, April 9 to 16, 2027. Xcaret, Cozumel and Chichén Itzá are booked. Vote for the rest of the week.">
+<meta name="theme-color" content="#14b8c8">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jesusmlpd.github.io/marblism-retreat/">
-<meta property="og:title" content="Marblism Retreat 2027 · When can you go?">
-<meta property="og:description" content="A full week in Mexico, Friday to Friday. Tap the weeks that work for you: Mar 26 to Apr 2, Apr 9 to 16 or Apr 23 to 30.">
-<meta property="og:image" content="https://jesusmlpd.github.io/marblism-retreat/og-april.jpg">
+<meta property="og:title" content="Marblism Retreat · Tulum, Apr 9 to 16 · Vote now">
+<meta property="og:description" content="Xcaret, Cozumel and Chichén Itzá are booked. You pick the rest: three rounds, A, B or C. Most votes wins.">
+<meta property="og:image" content="https://jesusmlpd.github.io/marblism-retreat/og-tulum.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Marblism team retreat in Mexico, Friday to Friday: Mar 26 to Apr 2, Apr 9 to 16 or Apr 23 to 30">
+<meta property="og:image:alt" content="Marblism team retreat in Tulum, April 9 to 16, 2027. Vote for the activities.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jesusmlpd.github.io/marblism-retreat/og-april.jpg">
+<meta name="twitter:image" content="https://jesusmlpd.github.io/marblism-retreat/og-tulum.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   @font-face{font-family:"Slussen";src:url("fonts/Slussen-Compressed-Black.woff2") format("woff2");font-weight:900;font-display:swap}
   :root{
@@ -27,200 +27,673 @@
     --sans:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
     --paper:#fbf9f3;
     --ink:#111110;
-    --muted:#716e66;
+    --muted:#6b675e;
     --yellow:#ffd400;
     --red:#c8321e;
+    --sea:#14b8c8;
+    --sea-deep:#0a7f8c;
+    --coral:#ff5b3a;
+    --jungle:#1f9a5c;
+    --sand:#f3e6c8;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   ::selection{background:var(--yellow);color:var(--ink)}
+  button{font-family:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 
-  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
-
-  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:40px}
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:linear-gradient(180deg,#5fd7e2 0%,var(--sea) 55%,var(--sea-deep) 100%);color:var(--ink);overflow:hidden;padding-bottom:120px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0 0;position:relative;z-index:3}
   .top img{height:22px;width:auto;display:block}
-  .lang{display:flex;border:1px solid var(--ink);border-radius:999px;padding:3px}
-  .lang button{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.08em;border:0;background:transparent;color:var(--muted);padding:4px 11px;border-radius:999px;cursor:pointer}
+  .lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:rgba(255,255,255,.35)}
+  .lang button{font-weight:700;font-size:11px;letter-spacing:.08em;border:0;background:transparent;color:var(--ink);padding:4px 11px;border-radius:999px;cursor:pointer}
   .lang button.on{background:var(--ink);color:var(--yellow)}
   .lang button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-  .kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
-  .kicker span{background:var(--yellow);padding:2px 8px}
-  h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(44px,10vw,88px);line-height:.95;margin-bottom:14px}
-  .sub{font-size:18px;font-weight:500;margin-bottom:36px}
+  .sun{position:absolute;right:-60px;top:40px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff3a0,var(--yellow) 60%,#ffb800);box-shadow:0 0 120px 30px rgba(255,212,0,.45);animation:float 9s ease-in-out infinite;z-index:1}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
+  .palm{position:absolute;left:-30px;bottom:60px;width:220px;opacity:.9;z-index:1;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
 
-  form{display:grid;gap:28px}
-  .step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:10px}
-  .step .n{font-family:var(--display);font-weight:900;font-size:20px;line-height:1;background:var(--ink);color:var(--yellow);padding:4px 8px 2px}
+  .hero-in{position:relative;z-index:2;padding-top:64px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--yellow);padding:6px 12px;margin-bottom:18px}
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,212,0,.8)}100%{box-shadow:0 0 0 10px rgba(255,212,0,0)}}
+  h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(76px,17vw,200px);line-height:.82;letter-spacing:-.01em}
+  h1 .l2{display:block;color:#fff;-webkit-text-stroke:0}
+  .sub{font-size:clamp(17px,2.2vw,21px);font-weight:600;max-width:560px;margin-top:22px}
+  .hotel{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:rgba(255,255,255,.9);border:2px solid var(--ink);padding:10px 14px;font-weight:700;font-size:14px}
+  .hotel svg{width:22px;height:22px;flex:none}
 
-  .fi{width:100%;font:inherit;font-size:18px;border:2px solid var(--ink);background:#fff;padding:14px 16px;border-radius:0}
+  .count{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+  .count div{background:var(--ink);color:var(--yellow);min-width:78px;padding:10px 12px 8px;text-align:center}
+  .count b{display:block;font-family:var(--display);font-weight:900;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+  .count small{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);padding:16px 26px;font-weight:800;font-size:18px;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+  .cta:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+
+  .waves{position:absolute;left:0;right:0;bottom:-2px;height:110px;z-index:2;overflow:hidden}
+  .waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:drift 14s linear infinite}
+  .waves svg.w2{animation-duration:22s;animation-direction:reverse;opacity:.55}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 8px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(44px,8vw,80px);line-height:.9;margin-bottom:12px}
+  .lede{font-size:18px;font-weight:500;max-width:620px;color:#2b2a27}
+
+  /* included */
+  .incl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .ic{position:relative;border:2px solid var(--ink);background:#fff;padding:20px 18px 18px;overflow:hidden}
+  .ic .art{width:64px;height:64px;color:var(--ink);margin-bottom:12px}
+  .ic h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:38px;line-height:.95;margin-bottom:6px}
+  .ic p{font-size:14.5px;color:#2b2a27}
+  .stamp{position:absolute;top:16px;right:-34px;transform:rotate(35deg);background:var(--ink);color:var(--yellow);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 40px}
+
+  /* rules */
+  .rules{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .rules span{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:#fff;padding:7px 12px;font-size:14px;font-weight:600}
+  .rules b{font-family:var(--display);font-size:20px;line-height:1;background:var(--yellow);padding:2px 6px 0}
+
+  .livebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;font-weight:700;font-size:15px}
+  .live{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px}
+  .live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);font-size:11px;font-weight:800;background:var(--sand);animation:pop .35s ease-out both}
+  .chip.more{width:auto;padding:0 10px;border-radius:999px;background:#fff}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+
+  /* rounds */
+  .round{margin-top:40px;scroll-margin-top:20px}
+  .rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+  .rhead .rn{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--c);padding:4px 10px;display:inline-block;margin-bottom:8px}
+  .rhead h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(40px,6.4vw,60px);line-height:.9}
+  .rhead .state{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .rhead .state.ok{color:var(--jungle)}
+
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .opt{position:relative;display:flex;flex-direction:column;text-align:left;border:2px solid var(--ink);background:#fff;padding:0;cursor:pointer;color:var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+  .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .opt:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+  .opt .pic{position:relative;height:132px;background:var(--c);display:grid;place-items:center;border-bottom:2px solid var(--ink);overflow:hidden}
+  .opt .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.35),transparent 55%)}
+  .opt .pic svg{width:84px;height:84px;color:#fff;position:relative;z-index:1;transition:transform .3s}
+  .opt:hover .pic svg{transform:scale(1.08) rotate(-4deg)}
+  .opt .letter{position:absolute;left:12px;top:10px;font-family:var(--display);font-weight:900;font-size:52px;line-height:1;color:var(--ink);z-index:1;opacity:.9}
+  .opt .badge{position:absolute;left:12px;bottom:10px;z-index:1;background:var(--ink);color:var(--yellow);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px}
+  .opt .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .opt h4{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:30px;line-height:.95}
+  .opt p{font-size:14px;color:#2b2a27;flex:1}
+  .meter,.track,.fill{display:block}
+  .meter{margin-top:8px}
+  body.notally .meter{visibility:hidden}
+  .meter .row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px}
+  .meter .row .crown{color:var(--ink);background:var(--yellow);padding:0 6px;display:none}
+  .opt.lead .meter .row .crown{display:inline}
+  .opt.on .meter .row .crown{background:var(--ink);color:var(--yellow)}
+  .track{height:10px;background:#ece7da;border:1.5px solid var(--ink);overflow:hidden}
+  .fill{height:100%;width:0;background:var(--c);transition:width .9s cubic-bezier(.2,.9,.2,1)}
+  .opt .check{position:absolute;right:12px;top:12px;z-index:2;width:30px;height:30px;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font-weight:900;color:transparent;transition:transform .2s}
+  .opt.on{background:var(--yellow);box-shadow:6px 6px 0 var(--ink);transform:translate(-2px,-2px)}
+  .opt.on .check{background:var(--ink);color:var(--yellow);transform:scale(1.1)}
+  .opt.on .track{background:#fff}
+  .opts.picked .opt:not(.on){opacity:.72}
+  .opts.picked .opt:not(.on):hover{opacity:1}
+
+  /* submit */
+  .lock{margin-top:48px;border:3px solid var(--ink);background:var(--ink);color:#fff;padding:28px 24px;scroll-margin-top:20px}
+  .lock h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(44px,7vw,68px);line-height:.9;color:var(--yellow);margin-bottom:10px}
+  .lock p{color:#d9d6cc;margin-bottom:16px}
+  .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  .pk{border:1.5px dashed #6d6a62;padding:10px 12px;font-size:13px;font-weight:600;color:#a9a59b;min-height:58px}
+  .pk b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+  .pk.on{border:1.5px solid var(--yellow);color:#fff}
+  .pk.on b{color:var(--yellow)}
+  .namerow{display:flex;gap:10px}
+  .fi{flex:1;min-width:0;font:inherit;font-size:18px;border:2px solid #fff;background:#fff;color:var(--ink);padding:14px 16px;border-radius:0}
   .fi:focus{outline:3px solid var(--yellow);outline-offset:0}
+  .btn{font-weight:800;font-size:18px;border:2px solid var(--yellow);background:var(--yellow);color:var(--ink);padding:14px 26px;cursor:pointer;white-space:nowrap}
+  .btn:hover{background:#fff;border-color:#fff}
+  .btn[disabled]{opacity:.55;cursor:wait}
+  .err{color:#ff8a73;font-weight:700;margin-top:12px}
+  .done{margin-top:14px;background:var(--yellow);color:var(--ink);padding:16px 18px;font-weight:700;font-size:17px}
+  .done small{display:block;font-weight:500;font-size:14px;margin-top:4px}
 
-  .options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .options .opt:last-child:nth-child(odd){grid-column:1/-1}
-  .opt{position:relative;display:block;cursor:pointer}
-  .opt input{position:absolute;opacity:0;pointer-events:none}
-  .card{display:block;border:2px solid var(--ink);background:#fff;padding:18px 16px;transition:background .12s}
-  .card .range{display:block;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(32px,4.4vw,36px);line-height:1;margin-bottom:8px}
-  .card .days{display:block;font-size:13px;font-weight:600;color:var(--muted)}
-  .card .tick{position:absolute;top:12px;right:12px;width:28px;height:28px;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;color:transparent}
-  .opt input:checked + .card{background:var(--yellow)}
-  .opt input:checked + .card .days{color:var(--ink)}
-  .opt input:checked + .card .tick{background:var(--ink);color:var(--yellow)}
-  .opt input:focus-visible + .card{outline:3px solid var(--ink);outline-offset:3px}
-  .hint{font-size:14px;color:var(--muted);margin-top:8px}
+  /* week */
+  .week{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+  .day{border:2px solid var(--ink);background:#fff;padding:14px 14px 12px;min-height:118px;display:flex;flex-direction:column;gap:6px;position:relative}
+  .day .d{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .day .t{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:28px;line-height:.95}
+  .day .tag{margin-top:auto;align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;background:var(--ink);color:var(--yellow)}
+  .day.voted{border-style:dashed;background:var(--paper)}
+  .day.voted .tag{background:var(--c);color:#fff}
+  .day.voted .t{animation:fadein .5s both}
+  .day.edge{background:var(--sea);color:var(--ink)}
+  .day.edge .d{color:var(--ink)}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .note{font-size:13.5px;color:var(--muted);margin-top:12px}
 
-  .btn{font:inherit;font-weight:700;font-size:18px;border:2px solid var(--ink);background:var(--ink);color:var(--yellow);padding:16px 32px;cursor:pointer;width:100%}
-  .btn:hover{background:var(--yellow);color:var(--ink)}
-  .btn[disabled]{opacity:.5;cursor:wait}
-  .err{color:var(--red);font-weight:600}
-  .thanks{border:2px solid var(--ink);background:var(--yellow);padding:24px;font-weight:600;font-size:18px}
+  /* sticky progress */
+  .dock{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:10px 10px 10px 16px;border:2px solid var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.2,.9,.2,1);font-weight:700;font-size:14px;white-space:nowrap}
+  .dock.show{transform:translate(-50%,0)}
+  .dock .dots{display:flex;gap:5px}
+  .dock .dots i{width:12px;height:12px;border:2px solid var(--yellow);border-radius:50%}
+  .dock .dots i.on{background:var(--yellow)}
+  .dock a{background:var(--yellow);color:var(--ink);text-decoration:none;padding:8px 14px;font-weight:800}
 
-  footer{border-top:1px solid var(--ink);padding-top:18px;margin-top:56px;font-size:12.5px;color:var(--muted)}
+  footer{border-top:1px solid var(--ink);padding:18px 0 100px;margin-top:64px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
 
-  @media (max-width:640px){
-    .options{grid-template-columns:1fr}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+  @media (max-width:820px){
+    .incl,.opts{grid-template-columns:1fr}
+    .opt{flex-direction:row}
+    .opt .pic{width:112px;height:auto;min-height:150px;flex:none;border-bottom:0;border-right:2px solid var(--ink)}
+    .opt .pic svg{width:56px;height:56px}
+    .opt .letter{font-size:40px;left:10px;top:6px}
+    .opt .badge{left:8px;bottom:8px}
+    .opt h4{font-size:26px;padding-right:34px}
+    .week{grid-template-columns:repeat(2,1fr)}
+    .picks{grid-template-columns:1fr}
+    .sun{width:220px;height:220px;right:-70px;top:70px}
+    .palm{width:150px;bottom:70px;left:-40px}
+  }
+  @media (max-width:520px){
+    .namerow{flex-direction:column}
+    .count div{min-width:0;flex:1}
+    .count b{font-size:36px}
+    .hero{padding-bottom:100px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
   }
 </style>
 </head>
-<body>
-<div class="wrap">
+<body class="notally">
 
-  <div class="top">
-    <img src="images/marblism-logo.png" alt="Marblism">
-    <nav class="lang" aria-label="Language">
-      <button data-lang="en" class="on">EN</button>
-      <button data-lang="es">ES</button>
-    </nav>
+<!-- ======================= HERO ======================= -->
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="palm" viewBox="0 0 200 260" aria-hidden="true">
+    <path d="M104 258 C100 200 96 150 108 96" stroke="#111110" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <g fill="#111110">
+      <path d="M108 96 C80 70 40 70 8 92 C44 80 76 86 104 104Z"/>
+      <path d="M108 96 C92 60 60 40 24 40 C60 52 86 72 102 102Z"/>
+      <path d="M108 96 C112 56 140 30 176 26 C146 44 124 70 112 102Z"/>
+      <path d="M108 96 C140 78 176 84 198 108 C166 94 136 94 112 106Z"/>
+      <path d="M108 96 C126 110 136 140 132 170 C124 140 112 120 104 104Z"/>
+    </g>
+  </svg>
+
+  <div class="wrap">
+    <div class="top">
+      <img src="images/marblism-logo.png" alt="Marblism">
+      <nav class="lang" aria-label="Language">
+        <button data-lang="en" class="on">EN</button>
+        <button data-lang="es">ES</button>
+      </nav>
+    </div>
+
+    <div class="hero-in">
+      <p class="kicker"><span class="dot"></span><span data-i18n="kicker">It's official · Team retreat 2027</span></p>
+      <h1>Tulum<span class="l2" data-i18n="h1b">Apr 9 to 16</span></h1>
+      <p class="sub" data-i18n="sub">Seven nights in the Mexican Caribbean. Three excursions are booked. The other three days are up to you: vote A, B or C and the most votes wins.</p>
+      <p class="hotel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg>
+        <span><span data-i18n="home">Home base:</span> Barneys New York Residences, Tulum</span>
+      </p>
+      <div class="count" id="count" aria-label="Countdown">
+        <div><b id="cd-d">0</b><small data-i18n="cdD">days</small></div>
+        <div><b id="cd-h">0</b><small data-i18n="cdH">hours</small></div>
+        <div><b id="cd-m">0</b><small data-i18n="cdM">min</small></div>
+        <div><b id="cd-s">0</b><small data-i18n="cdS">sec</small></div>
+      </div>
+      <a class="cta" href="#vote"><span data-i18n="cta">Cast your votes</span> <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
 
-  <p class="kicker"><span data-i18n="kicker">Team retreat · Mexico · 2027</span></p>
-  <h1 data-i18n="title">When can you go?</h1>
-  <p class="sub" data-i18n="sub">A full week in Mexico, Friday to Friday. Tap every week that works for you.</p>
+  <div class="waves" aria-hidden="true">
+    <svg class="w2" viewBox="0 0 2400 110" preserveAspectRatio="none"><path fill="#fbf9f3" d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V110 H0Z"/></svg>
+    <svg viewBox="0 0 2400 110" preserveAspectRatio="none"><path fill="#fbf9f3" d="M0 78 Q200 40 400 78 T800 78 T1200 78 T1600 78 T2000 78 T2400 78 V110 H0Z"/></svg>
+  </div>
+</header>
 
-  <form id="survey" novalidate>
-    <div>
-      <p class="step"><span class="n">1</span><span data-i18n="s1">Your name</span></p>
-      <input class="fi" id="name" name="name" type="text" autocomplete="name" aria-label="Name">
+<main class="wrap">
+
+  <!-- ======================= INCLUDED ======================= -->
+  <section>
+    <p class="eyebrow" data-i18n="inclEye">Already booked for everyone</p>
+    <h2 data-i18n="inclH">The big three</h2>
+    <p class="lede" data-i18n="inclLede">These excursions are included. No vote needed, just bring sunscreen.</p>
+    <div class="incl">
+      <article class="ic">
+        <span class="stamp" data-i18n="included">Included</span>
+        <svg class="art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30c0-10 8-18 18-18s16 6 16 14c0 6-4 10-10 10H28"/><path d="M38 20h.01"/><path d="M48 24l8 2-8 4"/><path d="M28 36c-6 6-10 14-10 22M36 36c2 8 8 14 14 18M30 44l-8 8"/></svg>
+        <h3>Xcaret</h3>
+        <p data-i18n="xcaret">The eco-park day: underground rivers, jungle trails and the big night show of Mexican culture.</p>
+      </article>
+      <article class="ic">
+        <span class="stamp" data-i18n="included">Included</span>
+        <svg class="art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 50c6 0 6-4 12-4s6 4 12 4 6-4 12-4 6 4 12 4 4-2 6-3"/><path d="M14 40h36l-6 6H20z"/><path d="M22 40V30h18v10M28 30v-6h6v6"/><circle cx="50" cy="14" r="6"/></svg>
+        <h3>Cozumel</h3>
+        <p data-i18n="cozumel">Ferry over to the island for beaches and the Caribbean at its bluest.</p>
+      </article>
+      <article class="ic">
+        <span class="stamp" data-i18n="included">Included</span>
+        <svg class="art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 56h56"/><path d="M10 56l6-10h32l6 10"/><path d="M16 46l5-9h22l5 9"/><path d="M21 37l4-8h14l4 8"/><path d="M25 29l3-7h8l3 7"/><path d="M28 22v-6h8v6"/><path d="M32 56V30"/></svg>
+        <h3>Chichén Itzá</h3>
+        <p data-i18n="chichen">One of the New Seven Wonders of the World. Stand in front of El Castillo together.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================= VOTE ======================= -->
+  <section id="vote">
+    <p class="eyebrow" data-i18n="voteEye">You decide</p>
+    <h2 data-i18n="voteH">Vote the rest</h2>
+    <p class="lede" data-i18n="voteLede">Three rounds. Pick one option in each. The winner of every round goes on the itinerary.</p>
+    <div class="rules">
+      <span><b>3</b> <span data-i18n="rule1">rounds</span></span>
+      <span><b>1</b> <span data-i18n="rule2">pick per round</span></span>
+      <span><b>#1</b> <span data-i18n="rule3">most votes wins</span></span>
+    </div>
+    <div class="livebar">
+      <span class="live"><i></i><span data-i18n="live">Live</span></span>
+      <span id="votecount" data-i18n="loading">Loading votes...</span>
+      <span class="chips" id="chips"></span>
     </div>
 
-    <div>
-      <p class="step"><span class="n">2</span><span data-i18n="s2">Weeks that work for you</span></p>
-      <div class="options">
-        <label class="opt"><input type="checkbox" name="dates" value="Mar 26-Apr 2"><span class="card"><span class="tick">✓</span><span class="range" data-i18n="w1">Mar 26 to Apr 2</span><span class="days" data-i18n="days">Friday to Friday · 7 nights</span></span></label>
-        <label class="opt"><input type="checkbox" name="dates" value="Apr 9-16"><span class="card"><span class="tick">✓</span><span class="range" data-i18n="w2">Apr 9 to 16</span><span class="days" data-i18n="days">Friday to Friday · 7 nights</span></span></label>
-        <label class="opt"><input type="checkbox" name="dates" value="Apr 23-30"><span class="card"><span class="tick">✓</span><span class="range" data-i18n="w3">Apr 23 to 30</span><span class="days" data-i18n="days">Friday to Friday · 7 nights</span></span></label>
-      </div>
-      <p class="hint" data-i18n="hint">Pick as many as you like.</p>
+    <div id="rounds"></div>
+
+    <!-- lock in -->
+    <div class="lock" id="lock">
+      <h3 data-i18n="lockH">Lock it in</h3>
+      <p data-i18n="lockP">Write your name and send. Changed your mind later? Vote again with the same name and it updates.</p>
+      <div class="picks" id="picks"></div>
+      <form id="form" novalidate>
+        <div class="namerow">
+          <input class="fi" id="name" type="text" autocomplete="name" maxlength="80" aria-label="Name" data-i18n-ph="namePh" placeholder="Your name">
+          <button class="btn" id="send" type="submit" data-i18n="send">Send my votes</button>
+        </div>
+      </form>
+      <p class="err" id="err" hidden></p>
+      <div class="done" id="done" hidden></div>
     </div>
+  </section>
 
-    <div>
-      <p class="step"><span class="n">3</span><span data-i18n="s3">Are you allergic to anything?</span></p>
-      <input class="fi" id="allergies" name="allergies" type="text" maxlength="200" aria-label="Allergies" data-i18n-ph="allergyPh" placeholder="Food, medicine, anything. Leave empty if none.">
-    </div>
+  <!-- ======================= WEEK ======================= -->
+  <section>
+    <p class="eyebrow" data-i18n="weekEye">Live preview</p>
+    <h2 data-i18n="weekH">Your week, right now</h2>
+    <p class="lede" data-i18n="weekLede">Booked days plus whatever is winning each round at this second. It changes as votes come in.</p>
+    <div class="week" id="week"></div>
+    <p class="note" data-i18n="weekNote">Order of the days is still being planned. Voting closes before we book.</p>
+  </section>
 
-    <p class="err" id="err" hidden></p>
-    <button class="btn" type="submit" id="send" data-i18n="send">Send</button>
-  </form>
-  <p class="thanks" id="thanks" hidden data-i18n="thanks">Got it, thank you! We will share the final dates soon.</p>
+</main>
 
-  <footer data-i18n="footer">Marblism · Team retreat · Mexico 2027</footer>
+<div class="wrap">
+  <footer>
+    <span data-i18n="footer">Marblism · Team retreat · Tulum, Mexico · April 9 to 16, 2027</span>
+  </footer>
 </div>
 
+<div class="dock" id="dock" aria-hidden="true">
+  <span class="dots" id="dockdots"><i></i><i></i><i></i></span>
+  <span id="docktxt">0/3</span>
+  <a href="#lock" data-i18n="dockGo">Send</a>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
 <script>
-  // Google Sheet (Apps Script /exec URL, see apps-script.gs). While empty, answers go by email.
+  // Apps Script web app (see apps-script.gs). GET = live tally, POST {type:"vote"} = save/update a vote.
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbxgQhysfzruOqQgTZ6xH86noym-rO-pt8LMQxTOqJhC84ie_aHVlL7bitBIHwXQOuuVhQ/exec";
-  const EMAIL_URL = "https://formsubmit.co/ajax/315af0f28bc392cb40c46c5748ab2866";
+  const START = new Date("2027-04-09T00:00:00-05:00");
+
+  // ---------- icons ----------
+  const S = 'viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
+  const ICON = {
+    yacht:`<svg ${S}><path d="M8 42h48l-7 9H15z"/><path d="M30 42V8l16 30H30"/><path d="M28 14L14 38h14"/><path d="M4 58c5 0 5-3 10-3s5 3 10 3 5-3 10-3 5 3 10-3 5 3 10 3"/></svg>`,
+    snorkel:`<svg ${S}><path d="M10 26c0-4 3-7 7-7h22c4 0 7 3 7 7v6c0 4-3 7-7 7h-4l-4-5-4 5h-4c-4 0-7-3-7-7z"/><path d="M52 40V14c0-3 2-6 6-6"/><path d="M46 30h6"/><path d="M8 54c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3"/></svg>`,
+    cenote:`<svg ${S}><path d="M4 30C4 14 16 6 32 6s28 8 28 24"/><path d="M22 6l4 16M42 6l-4 16M32 6v18"/><path d="M8 40c6 0 6-3 12-3s6 3 12 3 6-3 12-3 6 3 12 3"/><path d="M12 50c5 0 5-3 10-3s5 3 10 3 5-3 10-3 5 3 10 3"/><path d="M6 30v28M58 30v28"/></svg>`,
+    tattoo:`<svg ${S}><path d="M40 8l16 16-22 22-16-16z"/><path d="M18 30l-8 8 16 16 8-8"/><path d="M10 38l-6 6M26 54l-6 6"/><path d="M47 4l13 13"/><path d="M18 14l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/></svg>`,
+    mma:`<svg ${S}><path d="M16 30V18c0-7 5-12 12-12h8c8 0 14 6 14 14v12c0 8-6 14-14 14H26c-6 0-10-4-10-10z"/><path d="M16 30h-4c-3 0-5 2-5 5s2 5 5 5h4"/><path d="M24 46v10h22V46"/><path d="M26 16h16M26 24h16"/></svg>`,
+    razer:`<svg ${S}><circle cx="16" cy="46" r="9"/><circle cx="48" cy="46" r="9"/><path d="M25 46h14"/><path d="M8 38l6-14h26l10 14"/><path d="M14 24l4-10h18l4 10"/><path d="M30 14v10"/><path d="M50 38h8"/></svg>`,
+    merida:`<svg ${S}><path d="M6 58h52"/><path d="M10 58V22l6-8 6 8v36"/><path d="M42 58V22l6-8 6 8v36"/><path d="M22 58V30h20v28"/><path d="M28 58v-12a4 4 0 018 0v12"/><path d="M16 14V8M48 14V8"/><path d="M29 36h6"/></svg>`,
+    playa:`<svg ${S}><path d="M22 58c0-14 2-26 8-36"/><path d="M30 22c-6-8-16-10-24-6 8 0 14 2 18 8"/><path d="M30 22c2-8 10-14 20-14-6 4-12 8-14 14"/><path d="M30 22c8-2 18 2 22 10-6-4-14-6-20-4"/><path d="M4 58h56"/><path d="M40 58v-8h14v8M47 50v-6"/></svg>`,
+    ruins:`<svg ${S}><path d="M4 58h56"/><path d="M14 58V34h36v24"/><path d="M10 34h44"/><path d="M18 34l4-10h20l4 10"/><path d="M24 58V44h16v14"/><path d="M28 24v-6h8v6"/><path d="M4 50c4-2 6-6 10-8M60 50c-4-2-6-6-10-8"/></svg>`
+  };
+
+  // ---------- data ----------
+  const ROUNDS = [
+    { key:"r1", color:"var(--sea)",
+      name:{en:"Round 1", es:"Ronda 1"}, title:{en:"Into the water", es:"Al agua"},
+      opts:{
+        A:{icon:"yacht", en:["Yacht + snorkel","A private boat along the Riviera Maya, music on deck, then jump in and snorkel the reef."], es:["Yate + snorkel","Un barco privado por la Riviera Maya, música en cubierta y al agua a hacer snorkel en el arrecife."]},
+        B:{icon:"snorkel", en:["Cozumel reef snorkel","We're already going to Cozumel. This adds a guided snorkel on its famous reef, some of the clearest water anywhere."], es:["Snorkel en Cozumel","Ya vamos a Cozumel. Esto suma snorkel guiado en su famoso arrecife, de las aguas más claras del mundo."]},
+        C:{icon:"cenote", en:["Cenote hopping","Swim in crystal clear sinkholes hidden in the jungle. Cold water, light beams, zero signal."], es:["Ruta de cenotes","Nadar en cenotes cristalinos escondidos en la selva. Agua fría, rayos de luz, cero señal."]}
+      }},
+    { key:"r2", color:"var(--coral)",
+      name:{en:"Round 2", es:"Ronda 2"}, title:{en:"Get brave", es:"Ponte valiente"},
+      opts:{
+        A:{icon:"tattoo", en:["Tiny tattoos for all","A tattoo artist comes to us. Everyone gets a small random tattoo. Not Marblism logos, we promise."], es:["Tatuajes mini para todos","Un tatuador viene a nosotros. Cada quien se hace un tatuaje mini al azar. Nada de logos de Marblism, lo prometemos."]},
+        B:{icon:"mma", en:["MMA session","A top MMA workout at a fitness resort with real coaches. Pads, gloves, sweat and bragging rights."], es:["Sesión de MMA","Rutina top de MMA en un resort fitness con coaches de verdad. Guantes, costales, sudor y presumir después."]},
+        C:{icon:"razer", en:["Razers to the beach","Drive RZR off-roaders down jungle trails and explore beaches most tourists never reach."], es:["Razers a la playa","Manejar razers por brechas en la selva y explorar playas a las que casi nadie llega."]}
+      }},
+    { key:"r3", color:"var(--jungle)",
+      name:{en:"Round 3", es:"Ronda 3"}, title:{en:"Hit the town", es:"A la ciudad"},
+      opts:{
+        A:{icon:"merida", en:["Mérida tour","The white city: colonial streets, plazas, cochinita pibil and marquesitas at night."], es:["Tour por Mérida","La ciudad blanca: calles coloniales, plazas, cochinita pibil y marquesitas de noche."]},
+        B:{icon:"playa", en:["Playa del Carmen","Quinta Avenida, beach clubs, street food and the boardwalk after dark."], es:["Playa del Carmen","Quinta Avenida, beach clubs, comida callejera y el malecón de noche."]},
+        C:{icon:"ruins", badge:true, en:["Tulum ruins + town","The Mayan ruins on the cliff over the sea, then tacos and mezcal in Tulum town."], es:["Ruinas + Tulum pueblo","Las ruinas mayas en el acantilado sobre el mar y luego tacos y mezcal en el pueblo."]}
+      }}
+  ];
 
   const T = {
-    en: {
-      kicker:"Team retreat · Mexico · 2027", title:"When can you go?",
-      sub:"A full week in Mexico, Friday to Friday. Tap every week that works for you.",
-      s1:"Your name", s2:"Weeks that work for you", s3:"Are you allergic to anything?", allergyPh:"Food, medicine, anything. Leave empty if none.",
-      w1:"Mar 26 to Apr 2", w2:"Apr 9 to 16", w3:"Apr 23 to 30", days:"Friday to Friday · 7 nights",
-      hint:"Pick as many as you like.", send:"Send", sending:"Sending...",
-      thanks:"Got it, thank you! We will share the final dates soon.",
-      noName:"Please write your name.", noDates:"Tap at least one week.",
-      failed:"Something went wrong. Please try again in a minute.",
-      footer:"Marblism · Team retreat · Mexico 2027"
+    en:{
+      kicker:"It's official · Team retreat 2027", h1b:"Apr 9 to 16",
+      sub:"Seven nights in the Mexican Caribbean. Three excursions are booked. The other three days are up to you: vote A, B or C and the most votes wins.",
+      home:"Home base:", cdD:"days", cdH:"hours", cdM:"min", cdS:"sec", cta:"Cast your votes",
+      inclEye:"Already booked for everyone", inclH:"The big three", inclLede:"These excursions are included. No vote needed, just bring sunscreen.", included:"Included",
+      xcaret:"The eco-park day: underground rivers, jungle trails and the big night show of Mexican culture.",
+      cozumel:"Ferry over to the island for beaches and the Caribbean at its bluest.",
+      chichen:"One of the New Seven Wonders of the World. Stand in front of El Castillo together.",
+      voteEye:"You decide", voteH:"Vote the rest", voteLede:"Three rounds. Pick one option in each. The winner of every round goes on the itinerary.",
+      rule1:"rounds", rule2:"pick per round", rule3:"most votes wins", live:"Live", loading:"Loading votes...",
+      votes0:"No votes yet. Be the first.", votes1:"1 person has voted", votesN:"{n} people have voted", offline:"Live results will show up here",
+      pick:"Pick one", picked:"Picked ✓", leading:"Leading", wildcard:"Wildcard", vote1:"1 vote", voteN:"{n} votes", tie:"Tied",
+      lockH:"Lock it in", lockP:"Write your name and send. Changed your mind later? Vote again with the same name and it updates.",
+      notPicked:"Not picked yet", namePh:"Your name", send:"Send my votes", sending:"Sending...", update:"Update my votes",
+      noName:"Write your name so we can count you.", noPick:"Pick one option in every round first.", failed:"Something went wrong. Try again in a minute.",
+      done:"You're in, {name}!", doneUp:"Updated, {name}!", doneSub:"Watch the bars move as the team votes. You can change your picks anytime.",
+      weekEye:"Live preview", weekH:"Your week, right now", weekLede:"Booked days plus whatever is winning each round at this second. It changes as votes come in.",
+      weekNote:"Order of the days is still being planned. Voting closes before we book.",
+      arrive:"Arrive", arriveT:"Land in Tulum", leave:"Fly home", leaveT:"Adiós, Tulum", booked:"Booked", winning:"Winning now", noLead:"Waiting for votes", day:"Day",
+      dockGo:"Send", footer:"Marblism · Team retreat · Tulum, Mexico · April 9 to 16, 2027"
     },
-    es: {
-      kicker:"Retiro del equipo · México · 2027", title:"¿Cuándo puedes ir?",
-      sub:"Una semana completa en México, de viernes a viernes. Toca todas las semanas que te funcionen.",
-      s1:"Tu nombre", s2:"Semanas que te funcionan", s3:"¿Eres alérgico a algo?", allergyPh:"Comida, medicinas, lo que sea. Déjalo vacío si nada.",
-      w1:"26 mar al 2 abr", w2:"9 al 16 abr", w3:"23 al 30 abr", days:"De viernes a viernes · 7 noches",
-      hint:"Elige todas las que quieras.", send:"Enviar", sending:"Enviando...",
-      thanks:"¡Listo, gracias! Pronto compartimos las fechas finales.",
-      noName:"Escribe tu nombre.", noDates:"Toca al menos una semana.",
-      failed:"Algo salió mal. Inténtalo de nuevo en un minuto.",
-      footer:"Marblism · Retiro del equipo · México 2027"
+    es:{
+      kicker:"Es oficial · Retiro del equipo 2027", h1b:"9 al 16 abr",
+      sub:"Siete noches en el Caribe mexicano. Tres excursiones ya están reservadas. Los otros tres días los decides tú: vota A, B o C y gana la que tenga más votos.",
+      home:"Casa:", cdD:"días", cdH:"horas", cdM:"min", cdS:"seg", cta:"Ir a votar",
+      inclEye:"Ya reservado para todos", inclH:"Las tres grandes", inclLede:"Estas excursiones están incluidas. No hay que votar, solo trae bloqueador.", included:"Incluido",
+      xcaret:"El día de parque: ríos subterráneos, senderos en la selva y el gran show nocturno de cultura mexicana.",
+      cozumel:"Ferry a la isla para playas y el Caribe en su azul más intenso.",
+      chichen:"Una de las Nuevas Siete Maravillas del Mundo. Todos juntos frente a El Castillo.",
+      voteEye:"Tú decides", voteH:"Vota el resto", voteLede:"Tres rondas. Elige una opción en cada una. La ganadora de cada ronda entra al itinerario.",
+      rule1:"rondas", rule2:"opción por ronda", rule3:"gana la más votada", live:"En vivo", loading:"Cargando votos...",
+      votes0:"Todavía no hay votos. Sé el primero.", votes1:"1 persona ya votó", votesN:"{n} personas ya votaron", offline:"Aquí aparecen los resultados en vivo",
+      pick:"Elige una", picked:"Elegida ✓", leading:"Va ganando", wildcard:"Comodín", vote1:"1 voto", voteN:"{n} votos", tie:"Empate",
+      lockH:"Confírmalo", lockP:"Escribe tu nombre y envía. ¿Cambiaste de opinión? Vota otra vez con el mismo nombre y se actualiza.",
+      notPicked:"Sin elegir", namePh:"Tu nombre", send:"Enviar mis votos", sending:"Enviando...", update:"Actualizar mis votos",
+      noName:"Escribe tu nombre para contarte.", noPick:"Primero elige una opción en cada ronda.", failed:"Algo salió mal. Inténtalo de nuevo en un minuto.",
+      done:"¡Listo, {name}!", doneUp:"¡Actualizado, {name}!", doneSub:"Mira cómo se mueven las barras mientras vota el equipo. Puedes cambiar tus votos cuando quieras.",
+      weekEye:"Vista en vivo", weekH:"Tu semana, ahorita", weekLede:"Los días reservados más lo que va ganando en cada ronda en este segundo. Cambia con cada voto.",
+      weekNote:"El orden de los días todavía se está planeando. La votación cierra antes de reservar.",
+      arrive:"Llegada", arriveT:"Aterrizamos en Tulum", leave:"Regreso", leaveT:"Adiós, Tulum", booked:"Reservado", winning:"Va ganando", noLead:"Esperando votos", day:"Día",
+      dockGo:"Enviar", footer:"Marblism · Retiro del equipo · Tulum, México · 9 al 16 de abril de 2027"
     }
   };
 
+  // ---------- state ----------
+  const store = {
+    get(k){ try { return JSON.parse(localStorage.getItem("retreat-vote-"+k)); } catch(e){ return null; } },
+    set(k,v){ try { localStorage.setItem("retreat-vote-"+k, JSON.stringify(v)); } catch(e){} }
+  };
   let lang = "en";
-  try { lang = localStorage.getItem("retreat-lang") || "en"; } catch (e) {}
+  try { lang = localStorage.getItem("retreat-lang") || "en"; } catch(e){}
   if (!T[lang]) lang = "en";
+  let picks = store.get("picks") || {};
+  let voted = store.get("voted") || false;
+  let tally = null; // {counts:{r1:{A,B,C}}, voters:[], total}
 
+  const $ = id => document.getElementById(id);
+  const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+  // ---------- render rounds ----------
+  function renderRounds() {
+    const t = T[lang];
+    $("rounds").innerHTML = ROUNDS.map(r => `
+      <div class="round" id="${r.key}" style="--c:${r.color}">
+        <div class="rhead">
+          <div><span class="rn">${r.name[lang]}</span><h3>${r.title[lang]}</h3></div>
+          <span class="state" data-state="${r.key}"></span>
+        </div>
+        <div class="opts" role="radiogroup" aria-label="${r.title[lang]}">
+          ${Object.entries(r.opts).map(([L, o]) => `
+            <button type="button" class="opt" role="radio" aria-checked="false" data-r="${r.key}" data-o="${L}">
+              <span class="pic"><span class="letter">${L}</span>${o.badge ? `<span class="badge">${t.wildcard}</span>` : ""}${ICON[o.icon]}</span>
+              <span class="body">
+                <h4>${o[lang][0]}</h4>
+                <p>${o[lang][1]}</p>
+                <span class="meter"><span class="row"><span class="cnt">&nbsp;</span><span class="crown">${t.leading}</span></span><span class="track"><span class="fill"></span></span></span>
+              </span>
+              <span class="check">✓</span>
+            </button>`).join("")}
+        </div>
+      </div>`).join("");
+    document.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => choose(b.dataset.r, b.dataset.o, b)));
+    paintPicks();
+    paintTally();
+  }
+
+  function choose(r, o, el) {
+    picks[r] = o;
+    store.set("picks", picks);
+    paintPicks();
+    burst(el, 18);
+    // glide to next unpicked round
+    const next = ROUNDS.find(x => !picks[x.key]);
+    setTimeout(() => {
+      const target = next ? $(next.key) : $("lock");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 380);
+  }
+
+  function paintPicks() {
+    const t = T[lang];
+    document.querySelectorAll(".opt").forEach(b => {
+      const on = picks[b.dataset.r] === b.dataset.o;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on);
+    });
+    document.querySelectorAll(".opts").forEach(g => g.classList.toggle("picked", !!picks[g.querySelector(".opt").dataset.r]));
+    document.querySelectorAll("[data-state]").forEach(s => {
+      const ok = !!picks[s.dataset.state];
+      s.textContent = ok ? t.picked : t.pick;
+      s.classList.toggle("ok", ok);
+    });
+    $("picks").innerHTML = ROUNDS.map(r => {
+      const p = picks[r.key];
+      return `<div class="pk ${p ? "on" : ""}"><b>${r.name[lang]} · ${r.title[lang]}</b>${p ? p + " · " + r.opts[p][lang][0] : t.notPicked}</div>`;
+    }).join("");
+    const n = ROUNDS.filter(r => picks[r.key]).length;
+    $("docktxt").textContent = n + "/3";
+    [...$("dockdots").children].forEach((d, i) => d.classList.toggle("on", i < n));
+    $("send").textContent = voted ? t.update : t.send;
+  }
+
+  // ---------- tally ----------
+  function paintTally() {
+    const t = T[lang];
+    if (!tally) { $("votecount").textContent = t.offline; renderWeek(); return; }
+    const total = tally.total || 0;
+    $("votecount").textContent = total === 0 ? t.votes0 : total === 1 ? t.votes1 : fmt(t.votesN, { n: total });
+    const names = tally.voters || [];
+    const shown = names.slice(-14);
+    $("chips").innerHTML = shown.map((n, i) => `<span class="chip" title="${esc(n)}" style="animation-delay:${i * 30}ms;background:${["#ffd400","#14b8c8","#ff5b3a","#1f9a5c","#f3e6c8"][i % 5]}">${esc(initials(n))}</span>`).join("")
+      + (names.length > shown.length ? `<span class="chip more">+${names.length - shown.length}</span>` : "");
+
+    ROUNDS.forEach(r => {
+      const c = tally.counts[r.key] || { A:0, B:0, C:0 };
+      const sum = c.A + c.B + c.C;
+      const max = Math.max(c.A, c.B, c.C);
+      const leaders = Object.keys(c).filter(k => c[k] === max && max > 0);
+      document.querySelectorAll(`.opt[data-r="${r.key}"]`).forEach(b => {
+        const v = c[b.dataset.o] || 0;
+        const pct = sum ? Math.round(v / sum * 100) : 0;
+        b.querySelector(".cnt").textContent = (v === 1 ? t.vote1 : fmt(t.voteN, { n: v })) + (sum ? " · " + pct + "%" : "");
+        b.querySelector(".fill").style.width = pct + "%";
+        const lead = leaders.includes(b.dataset.o);
+        b.classList.toggle("lead", lead);
+        b.querySelector(".crown").textContent = leaders.length > 1 ? t.tie : t.leading;
+      });
+    });
+    renderWeek();
+  }
+
+  function leaderOf(r) {
+    if (!tally) return null;
+    const c = tally.counts[r.key] || {};
+    const max = Math.max(c.A || 0, c.B || 0, c.C || 0);
+    if (!max) return null;
+    const ls = ["A","B","C"].filter(k => c[k] === max);
+    return ls; // may be a tie
+  }
+
+  function renderWeek() {
+    const t = T[lang];
+    const booked = [["Xcaret"],["Cozumel"],["Chichén Itzá"]];
+    const cells = [];
+    cells.push(`<div class="day edge"><span class="d">${lang === "es" ? "Vie 9 abr" : "Fri Apr 9"}</span><span class="t">${t.arriveT}</span><span class="tag">${t.arrive}</span></div>`);
+    booked.forEach(b => cells.push(`<div class="day"><span class="d">${t.booked}</span><span class="t">${b[0]}</span><span class="tag">${t.included}</span></div>`));
+    ROUNDS.forEach(r => {
+      const ls = leaderOf(r);
+      const title = !ls ? "?" : ls.map(k => r.opts[k][lang][0]).join(" / ");
+      const tag = !ls ? t.noLead : ls.length > 1 ? t.tie : t.winning;
+      cells.push(`<div class="day voted" style="--c:${r.color}"><span class="d">${r.name[lang]} · ${r.title[lang]}</span><span class="t">${esc(title)}</span><span class="tag">${tag}</span></div>`);
+    });
+    cells.push(`<div class="day edge"><span class="d">${lang === "es" ? "Vie 16 abr" : "Fri Apr 16"}</span><span class="t">${t.leaveT}</span><span class="tag">${t.leave}</span></div>`);
+    $("week").innerHTML = cells.join("");
+  }
+
+  async function loadTally() {
+    try {
+      const res = await fetch(SHEET_URL + "?action=tally&t=" + Date.now());
+      const out = await res.json();
+      if (out && out.counts) { tally = out; document.body.classList.remove("notally"); paintTally(); }
+    } catch (e) { if (!tally) paintTally(); }
+  }
+
+  // ---------- submit ----------
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const t = T[lang];
+    const name = $("name").value.trim();
+    const err = $("err");
+    const missing = ROUNDS.find(r => !picks[r.key]);
+    if (missing) { err.textContent = t.noPick; err.hidden = false; $(missing.key).scrollIntoView({ behavior:"smooth", block:"start" }); return; }
+    if (!name) { err.textContent = t.noName; err.hidden = false; $("name").focus(); return; }
+    err.hidden = true;
+    const btn = $("send");
+    btn.disabled = true; btn.textContent = t.sending;
+    try {
+      const res = await fetch(SHEET_URL, {
+        method:"POST",
+        headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify({ type:"vote", name, picks })
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error);
+      if (out.counts) { tally = out; document.body.classList.remove("notally"); }
+      voted = true; store.set("voted", true); store.set("name", name);
+      const d = $("done");
+      d.innerHTML = esc(fmt(out.updated ? t.doneUp : t.done, { name: name.split(" ")[0] })) + `<small>${t.doneSub}</small>`;
+      d.hidden = false;
+      paintPicks(); paintTally();
+      confetti();
+    } catch (ex) {
+      err.textContent = t.failed; err.hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = voted ? t.update : t.send;
+    }
+  });
+
+  // ---------- i18n ----------
   function setLang(l) {
     lang = l;
     document.documentElement.lang = l;
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T[l][el.dataset.i18n]; });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = T[l][el.dataset.i18nPh]; });
     document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
-    try { localStorage.setItem("retreat-lang", l); } catch (e) {}
+    try { localStorage.setItem("retreat-lang", l); } catch(e){}
+    renderRounds();
+    if (!$("done").hidden && voted) {
+      const nm = (store.get("name") || "").split(" ")[0];
+      $("done").innerHTML = esc(fmt(T[l].done, { name: nm })) + `<small>${T[l].doneSub}</small>`;
+    }
   }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  // ---------- countdown ----------
+  function tick() {
+    let ms = Math.max(0, START - Date.now());
+    const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+    const m = Math.floor(ms / 6e4); ms -= m * 6e4;
+    const s = Math.floor(ms / 1e3);
+    $("cd-d").textContent = d;
+    $("cd-h").textContent = String(h).padStart(2, "0");
+    $("cd-m").textContent = String(m).padStart(2, "0");
+    $("cd-s").textContent = String(s).padStart(2, "0");
+  }
+
+  // ---------- dock: show while the vote section is on screen ----------
+  const dock = $("dock");
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.target.id === "vote") dock.classList.toggle("show", en.isIntersecting && !lockVisible);
+    if (en.target.id === "lock") { lockVisible = en.isIntersecting; if (lockVisible) dock.classList.remove("show"); }
+  }), { threshold: 0.05 });
+  let lockVisible = false;
+
+  // ---------- confetti ----------
+  const cv = $("confetti"), cx = cv.getContext("2d");
+  let parts = [], raf = null;
+  const COLORS = ["#ffd400","#14b8c8","#ff5b3a","#1f9a5c","#111110","#ffffff"];
+  function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+  addEventListener("resize", size); size();
+  function spawn(x, y, n, spread) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < n; i++) parts.push({
+      x, y, vx:(Math.random() - .5) * spread, vy:-Math.random() * spread * .9 - 2,
+      r: 4 + Math.random() * 6, a: Math.random() * 6, va:(Math.random() - .5) * .3,
+      c: COLORS[i % COLORS.length], life: 120 + Math.random() * 60
+    });
+    if (!raf) loop();
+  }
+  function loop() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    const k = devicePixelRatio;
+    parts.forEach(p => {
+      p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; p.life--;
+      cx.save(); cx.translate(p.x * k, p.y * k); cx.rotate(p.a);
+      cx.fillStyle = p.c; cx.fillRect(-p.r * k / 2, -p.r * k / 4, p.r * k, p.r * k / 2); cx.restore();
+    });
+    parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 40);
+    raf = parts.length ? requestAnimationFrame(loop) : (cx.clearRect(0, 0, cv.width, cv.height), null);
+  }
+  function burst(el, n) { const b = el.getBoundingClientRect(); spawn(b.left + b.width / 2, b.top + 40, n, 12); }
+  function confetti() { for (let i = 0; i < 5; i++) setTimeout(() => spawn(innerWidth * (0.1 + i * 0.2), innerHeight * .35, 40, 18), i * 120); }
+
+  // ---------- helpers ----------
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+  function initials(n) { return String(n).trim().slice(0, 2).toUpperCase(); }
+
+  // ---------- boot ----------
   setLang(lang);
-
-  const form = document.getElementById("survey");
-  const err = document.getElementById("err");
-  const btn = document.getElementById("send");
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const name = (d.get("name") || "").trim();
-    const dates = d.getAll("dates");
-    const allergies = (d.get("allergies") || "").trim();
-    if (!name) { err.textContent = T[lang].noName; err.hidden = false; return; }
-    if (!dates.length) { err.textContent = T[lang].noDates; err.hidden = false; return; }
-    err.hidden = true;
-    btn.disabled = true; btn.textContent = T[lang].sending;
-    try {
-      if (SHEET_URL) {
-        const res = await fetch(SHEET_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ name, dates, allergies })
-        });
-        const out = await res.json();
-        if (!out.ok) throw new Error(out.error);
-      } else {
-        const res = await fetch(EMAIL_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: "Retreat dates: " + name,
-            _template: "table",
-            _captcha: "false",
-            Name: name,
-            "Dates that work": dates.join(", "),
-            "Mar 26-Apr 2": dates.includes("Mar 26-Apr 2") ? "Yes" : "No",
-            "Apr 9-16": dates.includes("Apr 9-16") ? "Yes" : "No",
-            "Apr 23-30": dates.includes("Apr 23-30") ? "Yes" : "No",
-            Allergies: allergies || "None"
-          })
-        });
-        const out = await res.json().catch(() => ({}));
-        if (!res.ok || out.success === "false" || out.success === false) throw new Error(out.message || res.status);
-      }
-      form.hidden = true;
-      document.getElementById("thanks").hidden = false;
-    } catch (ex) {
-      err.textContent = T[lang].failed; err.hidden = false;
-      btn.disabled = false; btn.textContent = T[lang].send;
-    }
-  });
+  const savedName = store.get("name");
+  if (savedName) $("name").value = savedName;
+  tick(); setInterval(tick, 1000);
+  io.observe($("vote")); io.observe($("lock"));
+  loadTally();
+  setInterval(() => { if (!document.hidden) loadTally(); }, 15000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadTally(); });
 </script>
 </body>
 </html>
